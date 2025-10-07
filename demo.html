@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SocialDemo — Demonstração Segura (Azul)</title>
+  <style>
+    :root {
+      --bg:#eaf3ff;
+      --card:#ffffff;
+      --accent:#2d6cdf;
+      --accent-light:#cfe8ff;
+      --muted:#445;
+      --danger:#b91c1c;
+      --radius:12px;
+      font-family: "Segoe UI", Inter, system-ui, -apple-system, Roboto, Arial;
+    }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, var(--accent-light), var(--bg));
+      padding:20px;
+    }
+
+    .wrap {
+      width:960px;
+      max-width:100%;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:24px;
+    }
+
+    .panel {
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 10px 30px rgba(16,24,40,0.08);
+      border:1px solid #d8e6ff;
+    }
+
+    .badge {
+      display:inline-block;
+      padding:6px 10px;
+      background:rgba(185,28,28,0.08);
+      color:var(--danger);
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    h1 {
+      margin:0 0 8px 0;
+      font-size:24px;
+      color:var(--accent);
+    }
+
+    .lead {
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+
+    form {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    label {
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    input[type="email"], input[type="password"] {
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #c7d7ff;
+      font-size:15px;
+      background:#f9fbff;
+    }
+
+    .row {
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    button {
+      padding:9px 12px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      transition:background .2s ease, transform .1s;
+    }
+
+    .btn-primary {
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .btn-primary:hover {
+      background:#255ec5;
+      transform:scale(1.02);
+    }
+
+    .btn-ghost {
+      background:#f0f6ff;
+      border:1px solid #c7d7ff;
+      color:var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background:#dceaff;
+      transform:scale(1.02);
+    }
+
+    .output {
+      margin-top:10px;
+      font-family:monospace;
+      background:#f0f6ff;
+      border:1px dashed #bcd5ff;
+      padding:10px;
+      border-radius:8px;
+      color:#243b77;
+    }
+
+    .muted {
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:920px){
+      .wrap { grid-template-columns:1fr; }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position:fixed;
+      inset:0;
+      background:rgba(20,40,80,0.4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      visibility:hidden;
+      opacity:0;
+      transition:opacity .18s ease, visibility .18s;
+    }
+
+    .modal {
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      width:92%;
+      max-width:420px;
+      box-shadow:0 14px 40px rgba(2,6,23,0.35);
+      transform:translateY(12px);
+      transition:transform .18s ease;
+      border:2px solid var(--accent-light);
+    }
+
+    .modal-show {
+      visibility:visible;
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .modal h3 { margin:0 0 8px 0; color:var(--accent); }
+    .modal p { margin:0 0 10px 0; color:var(--muted); }
+
+    .modal .mono {
+      font-family:monospace;
+      background:#f5faff;
+      padding:10px;
+      border-radius:8px;
+      white-space:pre-wrap;
+      border:1px dashed #a8c8ff;
+      color:#243b77;
+    }
+
+    .close-x {
+      position:absolute;
+      right:12px;
+      top:8px;
+      background:transparent;
+      border:0;
+      font-size:18px;
+      cursor:pointer;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <span class="badge">Utilize o login do Facebook ⚠️</span>
+      <h1>SocialDemo - experimento social</h1>
+      <p class="lead">
+        Não seja o elo fraco.<br>
+      </p>
+      <ul class="muted">
+        <li>Antes de acessar, pense na segurança.</li>
+        <li>Golpes reais, treino seguro.</li>
+        <li>Conheça o risco, domine a segurança.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 6px 0; color:var(--accent)">Login</h2>
+
+      <form id="demoForm" onsubmit="return false;" autocomplete="off">
+        <div>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" placeholder="exemplo@dominio.com" required>
+        </div>
+
+        <div>
+          <label for="password">Senha</label>
+          <input id="password" type="password" placeholder="senha" required>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px;">
+            <input id="show" type="checkbox"> Mostrar no campo
+          </label>
+          <button id="popupBtn" class="btn-primary" type="button">Entrar</button>
+          <button id="clearBtn" class="btn-ghost" type="button">Limpar</button>
+        </div>
+
+        <div class="output" id="status">Nenhuma ação realizada.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="backdrop" class="modal-backdrop">
+    <div class="modal">
+      <button id="closeModal" class="close-x" aria-label="Fechar">✕</button>
+      <h3>Visualização mascarada</h3>
+      <p>Veja o e-mail parcial e a senha mascarada (local, sem envio).</p>
+      <div class="mono" id="modalContent">Aguardando...</div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button id="modalOk" class="btn-primary" type="button">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Bloqueio de rede
+    (function(){
+      window.fetch = function(){ alert('Rede bloqueada: demo offline.'); return new Promise(()=>{}); };
+      XMLHttpRequest.prototype.open = function(){ console.warn('Bloqueado.'); };
+    })();
+
+    const email = document.getElementById('email');
+    const pwd = document.getElementById('password');
+    const show = document.getElementById('show');
+    const popupBtn = document.getElementById('popupBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const status = document.getElementById('status');
+    const backdrop = document.getElementById('backdrop');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+    const modalOk = document.getElementById('modalOk');
+
+    show.addEventListener('change',()=>{ pwd.type = show.checked ? 'text':'password'; });
+
+    function maskPassword(s){
+      if(!s) return '';
+      const keep=4;
+      return '*'.repeat(Math.max(0,s.length-keep)) + s.slice(-keep);
+    }
+
+    function maskEmail(e){
+      if(!e) return '[sem email]';
+      const [user,domain]=e.split('@');
+      const visible=user.slice(0,3);
+      return visible+'***@'+(domain||'dominio.com');
+    }
+
+    popupBtn.addEventListener('click',()=>{
+      const em=email.value.trim();
+      const pw=pwd.value;
+      if(!em||!pw){ status.textContent='Preencha e-mail e senha fictícia.'; return; }
+      const emM=maskEmail(em);
+      const pwM=maskPassword(pw);
+      modalContent.textContent='E-mail: '+emM+'\nSenha: '+pwM+'\n\n(Visualização local, sem envio.)';
+      backdrop.classList.add('modal-show');
+      status.textContent='Pop-up aberto com sucesso.';
+    });
+
+    clearBtn.addEventListener('click',()=>{
+      email.value=''; pwd.value=''; show.checked=false; pwd.type='password';
+      status.textContent='Campos limpos.';
+    });
+
+    function closeModalFunc(){ backdrop.classList.remove('modal-show'); }
+    closeModal.addEventListener('click',closeModalFunc);
+    modalOk.addEventListener('click',closeModalFunc);
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModalFunc(); });
+  </script>
+</body>
+</html>
